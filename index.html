@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Blue Fishes | Fresh Premium Seafood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F2F6F9',
+                            100: '#E0EBF3',
+                            500: '#1D70A2',
+                            800: '#114361',
+                            900: '#0B2D45', /* Deep Blue from Logo */
+                        },
+                        salmon: {
+                            50: '#FDECEC',
+                            500: '#E93C42', /* Salmon Red from Logo */
+                            600: '#D1292F',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                        'glow': '0 0 20px rgba(233, 60, 66, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .hero-shape {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+
+        /* Mobile specific adjustments for hero shape to not cut off content too early */
+        @media (max-width: 1024px) {
+            .hero-shape {
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0% 100%);
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <nav class="fixed w-full glass-nav border-b border-white/20 shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20">
+                
+                <div class="flex-shrink-0 flex items-center cursor-pointer gap-3 group" onclick="scrollToSection('home')">
+                    <img src="ZeeResizer.png" alt="Deep Blue Fishes Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-bold text-lg sm:text-xl tracking-tight text-brand-900 hidden sm:block transition-colors duration-300 group-hover:text-brand-500">Deep Blue Fishes</span>
+                </div>
+
+                <div class="hidden md:flex items-center bg-gray-100/50 p-1.5 rounded-full border border-gray-200/50">
+                    <a href="#home" class="px-5 py-2 text-brand-900 font-semibold text-sm lg:text-base rounded-full hover:bg-white hover:text-salmon-500 hover:shadow-md transition-all duration-300 ease-out">Home</a>
+                    <a href="#products" class="px-5 py-2 text-brand-900 font-semibold text-sm lg:text-base rounded-full hover:bg-white hover:text-salmon-500 hover:shadow-md transition-all duration-300 ease-out">Shop Seafood</a>
+                    <a href="#bulk" class="px-5 py-2 text-brand-900 font-semibold text-sm lg:text-base rounded-full hover:bg-white hover:text-salmon-500 hover:shadow-md transition-all duration-300 ease-out">Wholesale</a>
+                    <a href="#about" class="px-5 py-2 text-brand-900 font-semibold text-sm lg:text-base rounded-full hover:bg-white hover:text-salmon-500 hover:shadow-md transition-all duration-300 ease-out">Our Story</a>
+                </div>
+
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 text-white bg-gradient-to-r from-brand-500 to-brand-800 hover:from-brand-600 hover:to-brand-900 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+                        <span class="hidden sm:block font-bold text-sm tracking-wide">Cart</span>
+                        <span id="cart-count" class="absolute -top-1.5 -right-1.5 flex items-center justify-center h-5 w-5 text-[10px] font-black text-brand-900 bg-white rounded-full border-2 border-brand-500 hidden shadow-sm">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-brand-900 bg-gray-100/80 hover:bg-gray-200 rounded-full focus:outline-none transition-colors" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute left-0 top-full w-full shadow-xl rounded-b-2xl origin-top transition-all">
+                <div class="px-4 py-6 space-y-2 flex flex-col">
+                    <a href="#home" class="text-base font-medium text-gray-800 px-4 py-3 hover:bg-brand-50 rounded-xl transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+                    <a href="#products" class="text-base font-medium text-gray-800 px-4 py-3 hover:bg-brand-50 rounded-xl transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Shop Seafood</a>
+                    <a href="#bulk" class="text-base font-medium text-gray-800 px-4 py-3 hover:bg-brand-50 rounded-xl transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Wholesale</a>
+                    <a href="#about" class="text-base font-medium text-gray-800 px-4 py-3 hover:bg-brand-50 rounded-xl transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Our Story</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative pt-24 pb-12 lg:pt-0 lg:pb-0 lg:h-screen flex items-center bg-brand-900 hero-shape overflow-hidden">
+        <div class="absolute top-0 right-0 w-[400px] h-[400px] sm:w-[800px] sm:h-[800px] bg-brand-800 rounded-full blur-[80px] sm:blur-[120px] opacity-50 transform translate-x-1/3 -translate-y-1/4 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] bg-brand-500 rounded-full blur-[60px] sm:blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/4 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                
+                <div class="text-center lg:text-left order-2 lg:order-1 mt-8 lg:mt-0">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6 sm:mb-8">
+                        <span class="flex h-2 w-2 rounded-full bg-salmon-500"></span>
+                        <span class="text-xs sm:text-sm font-medium text-brand-100">Fresh Catch of the Day Available</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.15] mb-4 sm:mb-6 tracking-tight">
+                        Caught by Us, <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-salmon-500 to-salmon-600">Delivered to You.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-brand-100 mb-8 max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
+                        We don't just sell seafood; we catch it. Straight from our own fleet of ships to your kitchen. Plus, enjoy our exclusive homemade seafood delicacies crafted from family recipes.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="scrollToSection('products')" class="bg-salmon-500 hover:bg-salmon-600 text-white font-semibold py-3.5 px-8 rounded-full shadow-glow transition-all duration-300 transform hover:-translate-y-1 flex justify-center items-center gap-2 w-full sm:w-auto">
+                            Shop The Collection <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                        </button>
+                        <button onclick="scrollToSection('about')" class="bg-white/10 hover:bg-white/20 text-white font-semibold py-3.5 px-8 rounded-full backdrop-blur-sm transition-all duration-300 w-full sm:w-auto">
+                            Our Story
+                        </button>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm sm:max-w-md lg:max-w-lg">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-salmon-500 rounded-full blur-2xl opacity-30 transform scale-105"></div>
+                        <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Fresh Seafood" class="relative z-10 w-full h-auto rounded-[2rem] shadow-2xl border border-white/10 object-cover aspect-square">
+                        
+                        <div class="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-6 bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl z-20 flex items-center gap-3 sm:gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="bg-salmon-50 text-salmon-500 p-2 sm:p-3 rounded-full">
+                                <i data-lucide="award" class="h-5 w-5 sm:h-6 sm:w-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] sm:text-xs text-gray-500 font-medium uppercase leading-tight">Quality</p>
+                                <p class="text-sm sm:text-base text-brand-900 font-bold leading-tight">Premium Grade</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 sm:py-16 -mt-8 sm:-mt-12 lg:-mt-24 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-soft flex flex-col items-center text-center border border-gray-100 transform transition duration-300 hover:-translate-y-2">
+                    <div class="h-12 w-12 sm:h-14 sm:w-14 bg-brand-50 text-brand-500 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+                        <i data-lucide="ship" class="h-6 w-6 sm:h-7 sm:w-7"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-brand-900 mb-2">Our Own Fleet</h3>
+                    <p class="text-sm sm:text-base text-gray-500">No middlemen. We catch the fish on our own boats, ensuring 100% traceability and the fairest prices.</p>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-soft flex flex-col items-center text-center border border-gray-100 transform transition duration-300 hover:-translate-y-2">
+                    <div class="h-12 w-12 sm:h-14 sm:w-14 bg-salmon-50 text-salmon-500 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+                        <i data-lucide="chef-hat" class="h-6 w-6 sm:h-7 sm:w-7"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-brand-900 mb-2">Home Made Frozen</h3>
+                    <p class="text-sm sm:text-base text-gray-500">Taste the tradition with our home made frozen seafood meals, crafted fresh daily and flash-frozen from family recipes.</p>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-soft flex flex-col items-center text-center border border-gray-100 transform transition duration-300 hover:-translate-y-2">
+                    <div class="h-12 w-12 sm:h-14 sm:w-14 bg-brand-50 text-brand-500 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+                        <i data-lucide="snowflake" class="h-6 w-6 sm:h-7 sm:w-7"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-brand-900 mb-2">Flash-Frozen at Sea</h3>
+                    <p class="text-sm sm:text-base text-gray-500">Our catch is processed and frozen directly on the ship to lock in peak flavor and essential nutrients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-16 sm:py-20 bg-[#F8FAFC] flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
+                <div class="text-center md:text-left">
+                    <span class="text-salmon-500 font-semibold tracking-wider uppercase text-xs sm:text-sm mb-2 block">Our Market</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 tracking-tight">Shop by Category</h2>
+                </div>
+                
+                <div id="category-filters" class="flex flex-wrap justify-center md:justify-end gap-2 bg-white p-1.5 rounded-full shadow-sm border border-gray-100 w-full md:w-auto">
+                    <button onclick="filterProducts('all')" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-brand-900 text-white" data-category="all">All</button>
+                    <button onclick="filterProducts('fresh-fish')" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-transparent text-gray-500 hover:text-brand-900" data-category="fresh-fish">Fresh Catch</button>
+                    <button onclick="filterProducts('frozens')" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-transparent text-gray-500 hover:text-brand-900" data-category="frozens">Frozens</button>
+                    <button onclick="filterProducts('homemade-frozen')" class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-transparent text-gray-500 hover:text-brand-900" data-category="homemade-frozen">Home Made Frozen</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8" id="product-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="bulk" class="py-16 sm:py-20 bg-brand-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1580481072645-022f9a6d4b72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Fish Market Wholesale" class="w-full h-full object-cover grayscale">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white font-medium text-xs sm:text-sm mb-6 backdrop-blur-sm border border-white/20">
+                <i data-lucide="building-2" class="h-4 w-4"></i> B2B & Wholesale Partner
+            </div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 sm:mb-6">Need Seafood in Bulk?</h2>
+            <p class="text-brand-100 mb-8 max-w-2xl mx-auto text-base sm:text-lg font-light leading-relaxed px-4">
+                We supply our premium, boat-to-table catches and homemade delicacies for catering events, restaurants, and retail shops at exclusive wholesale prices.
+            </p>
+            <a href="https://wa.me/918807320767?text=Hello%20Deep%20Blue%20Fishes!%20I%20am%20interested%20in%20discussing%20a%20bulk/catering%20order." target="_blank" class="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-gray-100 font-bold py-3.5 px-6 sm:px-8 rounded-full shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base">
+                <i data-lucide="phone-call" class="h-5 w-5"></i> Contact for Bulk Orders
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+        <div class="absolute -left-20 top-20 w-72 h-72 bg-brand-50 rounded-full blur-3xl opacity-60 hidden md:block"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 relative order-2 lg:order-1 mt-8 lg:mt-0">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-salmon-500 to-brand-500 rounded-2xl sm:rounded-3xl transform rotate-3 opacity-20"></div>
+                    <img src="intro.jpg" alt="Ocean" class="rounded-2xl sm:rounded-3xl object-cover h-48 sm:h-64 w-full shadow-lg mt-4 sm:mt-8 relative z-10">
+                    <img src="intro 2.jpg" alt="Tuna" class="rounded-2xl sm:rounded-3xl object-cover h-48 sm:h-64 w-full shadow-lg mb-4 sm:mb-8 relative z-10">
+                </div>
+
+                <div class="order-1 lg:order-2 text-center lg:text-left">
+                    <div class="inline-flex items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-salmon-50 text-salmon-500 font-medium text-xs sm:text-sm mb-6">
+                        <i data-lucide="anchor" class="h-4 w-4"></i> From Our Boats to You
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-900 mb-4 sm:mb-6 leading-tight">We are the fishermen.</h2>
+                    <p class="text-gray-600 mb-4 sm:mb-6 text-base sm:text-lg leading-relaxed">
+                        Unlike most seafood markets, we operate our own fleet of ships. Deep Blue Fishes was founded to cut out the middleman and bring our daily catch directly from the ocean to your table.
+                    </p>
+                    <p class="text-gray-600 mb-6 sm:mb-8 text-base sm:text-lg leading-relaxed">
+                        Beyond our fresh catch, our family kitchen prepares exclusive home made frozen seafood meals, curries, and marinated delicacies using recipes passed down through generations of seafarers.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6 pt-6 border-t border-gray-100">
+                        <div>
+                            <h4 class="text-2xl sm:text-3xl font-black text-brand-900 mb-1">Fleet</h4>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium">Owned & Operated</p>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl sm:text-3xl font-black text-brand-900 mb-1">100%</h4>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium">Home Made Frozen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-900 pt-16 sm:pt-20 pb-10 border-t-8 border-salmon-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 sm:gap-12 mb-12 sm:mb-16">
+                
+                <div class="md:col-span-1">
+                    <img src="ZeeResizer.png" alt="Deep Blue Fishes Logo" class="h-14 sm:h-16 w-auto bg-white p-2 rounded-2xl mb-4 sm:mb-6 shadow-lg inline-block">
+                    <p class="text-brand-100 text-sm leading-relaxed">
+                        Premium quality, sustainably caught seafood delivered straight to your door. Experience true freshness.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 sm:mb-6">Shop</h4>
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li><span class="text-brand-100 text-sm font-medium">Fresh Catch</span></li>
+                        <li><span class="text-brand-100 text-sm font-medium">Frozens</span></li>
+                        <li><span class="text-brand-100 text-sm font-medium">Home Made Frozen</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 sm:mb-6">Company</h4>
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li><span class="text-brand-100 text-sm font-medium">Our Story</span></li>
+                        <li><span class="text-brand-100 text-sm font-medium">Sustainability</span></li>
+                        <li><span class="text-brand-100 text-sm font-medium">Contact Us</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 sm:mb-6">Contact</h4>
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li class="flex items-center gap-3 text-brand-100 text-sm">
+                            <i data-lucide="mail" class="h-5 w-5 text-salmon-500"></i> 
+                            <a href="mailto:deepbluefishes26@gmail.com" class="hover:text-salmon-500 transition-colors cursor-pointer">deepbluefishes26@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-100 text-sm">
+                            <i data-lucide="phone" class="h-5 w-5 text-salmon-500"></i> 
+                            <a href="tel:+918807320767" class="hover:text-salmon-500 transition-colors cursor-pointer">+91 88073 20767</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4">
+                <p class="text-brand-100/50 text-sm font-medium text-center md:text-left">
+                    &copy; 2024 Deep Blue Fishes. All rights reserved.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="https://www.instagram.com/deep_blue_fishes?igsh=a2xtM2tscnB0djE1/" target="_blank" class="flex items-center gap-2 text-brand-100 hover:text-salmon-500 transition-colors text-sm font-medium group">
+                        <div class="h-8 w-8 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-salmon-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/80 group-hover:text-white h-4 w-4">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                        </div>
+                        <span class="hidden sm:inline">Follow Us</span>
+                    </a>
+                    <div class="flex gap-4 border-l border-white/10 pl-6">
+                        <div class="h-8 w-12 bg-white/10 rounded flex items-center justify-center"><i data-lucide="credit-card" class="text-white/50 h-5 w-5"></i></div>
+                        <div class="h-8 w-12 bg-white/10 rounded flex items-center justify-center"><i data-lucide="banknote" class="text-white/50 h-5 w-5"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-900/50 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0" onclick="toggleCart()"></div>
+    
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col rounded-none sm:rounded-l-[2rem]">
+        
+        <div class="flex items-center justify-between p-5 sm:p-6 border-b border-gray-100">
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-900 flex items-center gap-3">
+                <i data-lucide="shopping-bag" class="h-5 w-5 sm:h-6 sm:w-6 text-salmon-500"></i> My Cart
+            </h2>
+            <button onclick="toggleCart()" class="p-2 bg-gray-50 text-gray-500 rounded-full hover:bg-salmon-50 hover:text-salmon-500 transition-colors">
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-grow p-4 sm:p-6 overflow-y-auto space-y-3 sm:space-y-4">
+            <div id="empty-cart-message" class="text-center py-20 flex flex-col items-center justify-center h-full">
+                <div class="h-20 w-20 sm:h-24 sm:w-24 bg-brand-50 rounded-full flex items-center justify-center mb-6">
+                    <i data-lucide="shopping-cart" class="h-8 w-8 sm:h-10 sm:w-10 text-brand-300"></i>
+                </div>
+                <p class="text-base sm:text-lg font-semibold text-brand-900 mb-2">Your cart is empty</p>
+                <p class="text-sm sm:text-base text-gray-500 mb-6 px-4">Looks like you haven't added any seafood yet.</p>
+                <button onclick="toggleCart(); scrollToSection('products')" class="bg-brand-900 text-white px-6 py-3 rounded-full text-sm sm:text-base font-medium hover:bg-brand-800 transition-colors">Start Shopping</button>
+            </div>
+        </div>
+
+        <div class="p-5 sm:p-6 border-t border-gray-100 bg-gray-50 rounded-none sm:rounded-bl-[2rem]">
+            <div class="flex justify-between items-center mb-5 sm:mb-6">
+                <span class="text-gray-500 font-medium text-sm sm:text-base">Subtotal</span>
+                <span id="cart-total" class="text-2xl sm:text-3xl font-black text-brand-900">₹0.00</span>
+            </div>
+            <button id="checkout-btn" onclick="openCheckout()" class="w-full bg-salmon-500 hover:bg-salmon-600 text-white font-bold py-3.5 sm:py-4 px-4 rounded-xl sm:rounded-2xl shadow-glow transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex justify-center items-center gap-2 text-sm sm:text-base" disabled>
+                Checkout Now <i data-lucide="arrow-right" class="h-4 w-4 sm:h-5 sm:w-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-brand-900/60 backdrop-blur-md z-[80] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] max-w-md w-full overflow-hidden transform scale-95 opacity-0 transition-all duration-300 shadow-2xl flex flex-col max-h-[90vh]" id="checkout-content">
+            
+            <div class="p-5 sm:p-8 pb-3 sm:pb-0 flex justify-between items-center shrink-0">
+                <h3 class="text-xl sm:text-2xl font-bold text-brand-900">Secure Checkout</h3>
+                <button onclick="closeCheckout()" class="p-2 bg-gray-50 text-gray-500 rounded-full hover:bg-gray-200 transition-colors">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-5 sm:p-8 overflow-y-auto" id="checkout-form-area">
+                <p class="text-gray-500 mb-5 sm:mb-6 text-xs sm:text-sm">Enter your shipping details below.</p>
+                
+                <form id="checkout-form" onsubmit="processCheckout(event)">
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-brand-900 mb-1">Full Name</label>
+                            <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl py-2.5 sm:py-3 px-3 sm:px-4 text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-brand-900 mb-1">Email</label>
+                            <input type="email" required class="w-full bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl py-2.5 sm:py-3 px-3 sm:px-4 text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-brand-900 mb-1">Phone Number</label>
+                            <input type="tel" required class="w-full bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl py-2.5 sm:py-3 px-3 sm:px-4 text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-brand-900 mb-1">Shipping Address</label>
+                            <textarea required class="w-full bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl py-2.5 sm:py-3 px-3 sm:px-4 text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm resize-none" rows="2"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-gray-100">
+                        <div class="flex justify-between items-center mb-5 sm:mb-6 bg-brand-50 p-3 sm:p-4 rounded-xl border border-brand-100">
+                            <span class="text-brand-900 font-semibold text-sm sm:text-base">Total to pay</span>
+                            <span id="checkout-total" class="text-xl sm:text-2xl font-black text-salmon-500">₹0.00</span>
+                        </div>
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3.5 sm:py-4 rounded-xl shadow-lg transition-all duration-300 flex justify-center items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="message-circle" class="h-4 w-4 sm:h-5 sm:w-5"></i> Order via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="checkout-success" class="hidden p-8 sm:p-12 text-center bg-brand-50 h-full flex flex-col justify-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 bg-white rounded-full shadow-lg mb-5 sm:mb-6 text-[#25D366]">
+                    <i data-lucide="message-circle" class="h-8 w-8 sm:h-10 sm:w-10"></i>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-brand-900 mb-2">Connecting to WhatsApp...</h3>
+                <p class="text-gray-600 mb-6 sm:mb-8 text-sm px-2">Please complete your order by sending the pre-filled message on WhatsApp.</p>
+                <button onclick="finishOrder()" class="bg-white border border-gray-200 text-brand-900 font-semibold py-2.5 sm:py-3 px-6 rounded-xl hover:bg-gray-50 transition-colors shadow-sm text-sm sm:text-base w-full sm:w-auto mx-auto">
+                    Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Product Data
+        const products = [
+            { id: 10, name: "King Fish (வஞ்சிரம்)", description: "Firm and meaty texture with a rich ocean flavor. Perfect for grilling, frying, and traditional seafood curries. Freshly sourced premium quality king fish.", price: 749, unit: "500 - 550 grams", image: "vanjarm.jpg", badge: "Premium", category: "fresh-fish" },
+            { id: 11, name: "Crab (நண்டு)", description: "Fresh and juicy crab with naturally sweet meat. Perfect for spicy crab masala, soups, and seafood feasts. Carefully cleaned and ready to cook.", price: 381, unit: "480-520 grams", image: "KING CRAB.jpg", badge: "Popular", category: "frozens" },
+            { id: 1, name: "Trevally (பாறை)", description: "Freshly caught trevally fish with rich flavor and soft meat. Ideal for fish curry, frying, and traditional South Indian recipes.", price: 319, unit: "320-370 grams", image: "Paarai.jpg", badge: "Fresh Catch", category: "fresh-fish" },
+            { id: 2, name: "Sankara (சங்கரா)", description: "Mild flavored reef fish with tender meat and fewer bones. Perfect for crispy fry, curries, and family seafood meals.", price: 309, unit: "280 - 350 grams", image: "Sankara.jpg", badge: "Fresh Catch", category: "fresh-fish" },
+            { id: 16, name: "Nethili Fish (நெத்திலி)", description: "Fresh anchovy fish packed with authentic coastal flavor. Ideal for crispy fry, spicy curries, and traditional homemade dishes.", price: 379, unit: "600 - 650 grams", image: "Nethili.jpg", badge: "Fresh Fish", category: "fresh-fish" },
+            { id: 13, name: "Ayela Fish (கானாங்கெளுத்தி)", description: "Fresh and flavorful mackerel fish rich in taste and nutrients. Perfect for fish curry, tawa fry, and spicy coastal recipes.", price: 214, unit: "350-400 grams", image: "ayil.jpg", badge: "Fresh Fish", category: "fresh-fish" },
+            { id: 14, name: "Fresh Prawns", description: "Freshly cleaned prawns with soft, juicy meat. Perfect for prawn fry, curries, biryani, and delicious seafood dishes.", price: 250, unit: "450-500 grams", image: "prawn.jpg", badge: "Fresh Seafood", category: "fresh-fish" },
+            { id: 15, name: "Ready to Cook (Frozen)", description: "Delicious homemade frozen seafood snacks and ready-to-cook items prepared with authentic spices and fresh ingredients.", price: 100, unit: "Based on the quantity", image: "home made snaks.png", badge: "Home Made Frozen", category: "homemade-frozen" },
+            { id: 6, name: "prawns cutlet", description: "Dry-packed, wildly sweet and tender sea scallops.", price: 150, unit: "5 pes", image: "prawn cutle.jpg", badge: "homemade-frozen", category: "homemade-frozen" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Pill Filter Logic
+        function filterProducts(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-brand-900 text-white';
+                } else {
+                    btn.className = 'filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-transparent text-gray-500 hover:text-brand-900';
+                }
+            });
+            renderProducts();
+        }
+
+        // Render Modern Grid
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filteredProducts = currentCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-4 shadow-soft border border-gray-100 hover:shadow-xl transition-all duration-300 group flex flex-col';
+                
+                let badgeHTML = '';
+                if (product.badge) {
+                    badgeHTML = `<div class="absolute top-3 left-3 bg-brand-900 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full z-10 shadow-md">${product.badge}</div>`;
+                }
+
+                card.innerHTML = `
+                    <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden mb-4 bg-gray-50">
+                        ${badgeHTML}
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="flex-grow flex flex-col">
+                        <h3 class="text-lg sm:text-xl font-bold text-brand-900 mb-1 leading-tight">${product.name}</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm flex-grow mb-4 line-clamp-2">${product.description}</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                            <div>
+                                <span class="text-xl sm:text-2xl font-black text-brand-900">₹${product.price.toFixed(2)}</span>
+                                <span class="text-gray-400 text-[10px] sm:text-xs font-medium ml-1">${product.unit}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id}, event)" class="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-brand-50 text-brand-500 hover:bg-salmon-500 hover:text-white flex items-center justify-center transition-all duration-300 group-hover:shadow-glow transform active:scale-95 shrink-0">
+                                <i data-lucide="plus" class="h-5 w-5 sm:h-6 sm:w-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Cart Logic
+        function addToCart(productId, event) {
+            if(event) event.stopPropagation();
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            
+            // Button Animation
+            const btn = event.currentTarget;
+            btn.innerHTML = `<i data-lucide="check" class="h-5 w-5 sm:h-6 sm:w-6"></i>`;
+            btn.classList.add('bg-salmon-500', 'text-white', 'shadow-glow');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                btn.innerHTML = `<i data-lucide="plus" class="h-5 w-5 sm:h-6 sm:w-6"></i>`;
+                btn.classList.remove('bg-salmon-500', 'text-white', 'shadow-glow');
+                lucide.createIcons();
+            }, 1000);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function changeQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountBadge = document.getElementById('cart-count');
+            
+            cartCountBadge.innerText = totalItems;
+            if (totalItems > 0) {
+                cartCountBadge.classList.remove('hidden');
+            } else {
+                cartCountBadge.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const emptyMessage = document.getElementById('empty-cart-message');
+            
+            Array.from(container.children).forEach(child => {
+                if(child.id !== 'empty-cart-message') child.remove();
+            });
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                emptyMessage.classList.remove('hidden');
+                document.getElementById('checkout-btn').disabled = true;
+            } else {
+                emptyMessage.classList.add('hidden');
+                document.getElementById('checkout-btn').disabled = false;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex gap-3 sm:gap-4 p-2.5 sm:p-3 bg-white border border-gray-100 rounded-xl sm:rounded-2xl shadow-sm';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg sm:rounded-xl bg-gray-50 shrink-0">
+                        <div class="flex-grow flex flex-col justify-center min-w-0">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-bold text-brand-900 text-xs sm:text-sm leading-tight pr-2 truncate">${item.name}</h4>
+                                <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-salmon-500 transition-colors p-1 bg-gray-50 rounded-md shrink-0">
+                                    <i data-lucide="trash-2" class="h-3 w-3 sm:h-4 sm:w-4"></i>
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center mt-1 sm:mt-2">
+                                <div class="flex items-center gap-2 sm:gap-3 bg-gray-50 rounded-lg p-1 border border-gray-100">
+                                    <button onclick="changeQuantity(${item.id}, -1)" class="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-brand-900 hover:bg-white rounded shadow-sm transition-colors text-sm">-</button>
+                                    <span class="text-xs sm:text-sm font-bold text-brand-900 w-3 sm:w-4 text-center">${item.quantity}</span>
+                                    <button onclick="changeQuantity(${item.id}, 1)" class="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-brand-900 hover:bg-white rounded shadow-sm transition-colors text-sm">+</button>
+                                </div>
+                                <span class="font-black text-brand-900 text-sm sm:text-base">₹${itemTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+
+            document.getElementById('cart-total').innerText = `₹${subtotal.toFixed(2)}`;
+            lucide.createIcons();
+        }
+
+        // Cart & Nav UI
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = sidebar.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Safe utility to focus inputs correctly
+        function selectField(selector) {
+            const el = document.querySelector(selector);
+            if (el) el.focus();
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const headerOffset = 80; // approximate height of fixed nav
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        // Checkout Logic
+        function openCheckout() {
+            if (cart.length === 0) return;
+            toggleCart();
+            const modal = document.getElementById('checkout-modal');
+            const content = document.getElementById('checkout-content');
+            document.getElementById('checkout-total').innerText = document.getElementById('cart-total').innerText;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => content.classList.remove('scale-95', 'opacity-0'), 10);
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const content = document.getElementById('checkout-content');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function processCheckout(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="h-4 w-4 sm:h-5 sm:w-5 animate-spin"></i> Preparing...`;
+            btn.disabled = true;
+            lucide.createIcons();
+
+            // 1. Get form data
+            const inputs = e.target.querySelectorAll('input, textarea');
+            const name = inputs[0].value;
+            const email = inputs[1].value;
+            const phone = inputs[2].value;
+            const address = inputs[3].value;
+
+            // 2. Build the WhatsApp message string (Clean Invoice Format)
+            let message = `*DEEP BLUE FISHES - INVOICE*\n`;
+            message += `=========================\n\n`;
+            
+            message += `*CUSTOMER DETAILS*\n`;
+            message += `Name: ${name}\n`;
+            message += `Phone: ${phone}\n`;
+            message += `Email: ${email}\n`;
+            message += `Address: ${address}\n\n`;
+            
+            message += `*ORDER ITEMS*\n`;
+            message += `-------------------------\n`;
+            
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                // Formats items beautifully on one single line
+                message += `${item.quantity} x ${item.name} = ₹${itemTotal.toFixed(2)}\n`;
+            });
+            
+            message += `-------------------------\n`;
+            message += `*GRAND TOTAL: ₹${subtotal.toFixed(2)}*\n`;
+            message += `=========================\n\n`;
+            message += `Please confirm my order. Thank you!`;
+
+            // 3. Define the destination phone number
+            const phoneNumber = "918807320767"; 
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+            setTimeout(() => {
+                // Open WhatsApp in a new tab
+                window.open(whatsappUrl, '_blank');
+
+                // Update UI to success state
+                document.getElementById('checkout-form-area').classList.add('hidden');
+                document.getElementById('checkout-success').classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                // Clear the cart
+                cart = [];
+                updateCartUI();
+            }, 1000);
+        }
+
+        function finishOrder() {
+            closeCheckout();
+            setTimeout(() => {
+                document.getElementById('checkout-form-area').classList.remove('hidden');
+                document.getElementById('checkout-success').classList.add('hidden');
+                document.getElementById('checkout-form').reset();
+            }, 300);
+            scrollToSection('home');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('h-20', 'h-16');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // Initialize App
+        window.onload = () => {
+            renderProducts();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
